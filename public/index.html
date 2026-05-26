@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Finder AI | Discover Your Style</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        
+        <header>
+            <a href="#" class="logo" id="logo-link">
+                <i class="ph ph-sparkle"></i>
+                <span>Fashion Finder AI</span>
+            </a>
+            <nav>
+                <a href="#" class="nav-link active" id="nav-home">Home</a>
+                <a href="#" class="nav-link" id="nav-how">How it works</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- 1. Landing Section -->
+            <section class="landing-section" id="landing-section">
+                <div class="landing-content">
+                    <h1>Your Personal AI <span class="gradient-text">Stylist</span></h1>
+                    <p>Saw an amazing outfit on TikTok, Instagram, or the street? Upload the photo, and our AI will find exactly where to buy the clothes instantly.</p>
+                    <button class="btn-primary" id="btn-start">
+                        Start Searching <i class="ph ph-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. How it works Section -->
+            <section class="how-section hidden" id="how-section">
+                <h2>How Fashion Finder <span class="gradient-text">Works</span></h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-icon"><i class="ph ph-image"></i></div>
+                        <h3>1. Upload Photo</h3>
+                        <p>Take a screenshot of any clothing item you like and upload it to our secure system.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon"><i class="ph ph-brain"></i></div>
+                        <h3>2. AI Analysis</h3>
+                        <p>Our advanced AI (powered by Google Lens) analyzes the fabric, style, and cut of the item.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon"><i class="ph ph-shopping-bag"></i></div>
+                        <h3>3. Shop Matches</h3>
+                        <p>Get direct links to buy the exact same item or visually similar alternatives.</p>
+                    </div>
+                </div>
+                <button class="btn-primary" id="btn-start-from-how" style="margin-top: 40px;">
+                    Try It Now <i class="ph ph-magic-wand"></i>
+                </button>
+            </section>
+
+            <!-- 3. Scanner Section -->
+            <section class="hero hidden" id="scanner-section">
+                <h1>Find your <span class="gradient-text">outfit</span></h1>
+                <p>Upload a photo of a dress, shoes, or any clothing item to find matches.</p>
+                
+                <div class="upload-container" id="drop-zone">
+                    <input type="file" id="file-input" accept="image/jpeg, image/png, image/webp" hidden>
+                    <div class="upload-content">
+                        <div class="icon-circle">
+                            <i class="ph ph-upload-simple"></i>
+                        </div>
+                        <h3>Drag & drop an image here</h3>
+                        <p>or click to browse from your device</p>
+                        <span class="file-hint">Supports JPG, PNG, WEBP</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Loading State -->
+            <section class="loading-state hidden" id="loading-section">
+                <div class="scanner-container">
+                    <img id="preview-image" src="" alt="Preview">
+                    <div class="scanner-line"></div>
+                </div>
+                <div class="loading-text">
+                    <h3 class="pulsing">Analyzing image...</h3>
+                    <p>Scanning thousands of stores for similar items</p>
+                </div>
+            </section>
+
+            <!-- 5. Results Section -->
+            <section class="results-section hidden" id="results-section">
+                <div class="results-header">
+                    <h2>Found&nbsp;<span id="results-count" class="gradient-text">0</span>&nbsp;matches</h2>
+                    <button class="btn-secondary" id="btn-search-again">
+                        <i class="ph ph-arrow-counter-clockwise"></i> New Search
+                    </button>
+                </div>
+
+                <div class="results-grid" id="results-grid">
+                    <!-- Results injected here -->
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 Fashion Finder AI. Powered by AI Vision.</p>
+        </footer>
+    </div>
+
+    <!-- Error Toast -->
+    <div class="toast hidden" id="error-toast">
+        <i class="ph ph-warning-circle"></i>
+        <span id="toast-msg">An error occurred</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

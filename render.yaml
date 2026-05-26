@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: fashion-finder
+    env: node
+    plan: free
+    region: frankfurt # You can change this to a region closer to you (e.g. oregon, ohio)
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    envVars:
+      - key: SERPAPI_KEY
+        sync: false # You will need to set this securely in the Render dashboard
+      - key: NODE_ENV
+        value: production
+    autoDeploy: true
